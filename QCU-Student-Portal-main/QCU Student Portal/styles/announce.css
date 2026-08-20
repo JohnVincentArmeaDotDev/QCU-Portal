@@ -1,0 +1,257 @@
+/* Base styling (unchanged) */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar {
+    width: 60px;
+    background-color: #8e44ad;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    position: fixed;
+    height: 100vh;
+    overflow: hidden;
+    transition: width 0.3s ease;
+    z-index: 101;
+}
+
+.sidebar .sidebar-item:last-child {
+    margin-top: auto; /* Pushes Logout to the bottom */
+}
+
+.sidebar .sidebar-item {
+    width: 120%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.sidebar .sidebar-item a {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    text-decoration: none;
+    color: white;
+    width: 100%;
+}
+
+.sidebar .sidebar-item:hover a {
+    background-color: #008080;
+}
+
+.sidebar .icon {
+    font-size: 20px;
+    color: white;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar .sidebar-text {
+    line-height: 1;
+    color: white;
+    font-size: 14px;
+    flex-grow: 1;
+    display: none;
+    margin-top: 15px;
+}
+
+.main-content {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+    padding-bottom: 20px;
+    transition: margin-left 0.3s ease;
+}
+  
+.header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background: url('Cover.jpg') no-repeat center center;
+    background-size: cover;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    color: white;
+}
+
+.header .hamburger {
+    width: 40px;
+    height: 40px;
+    background-color: #8e44ad;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    text-align: center;
+    line-height: 40px;
+    font-size: 24px;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header .header-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.header .logo-image {
+    width: 60px;
+    height: 60px;
+    margin: 0 15px;
+}
+
+.header .logo-text {
+    font-weight: bold;
+    font-size: 50px;
+    font-family: Crimson Text;
+}
+
+.header .logo-text .ibang,
+.header .logo-text .klase {
+    color: yellow;
+}
+
+.header .logo-text .sa {
+    color: red;
+}
+
+.header .logo-text .qcu {
+    color: rgb(255, 255, 255);
+}
+
+.title-box {
+    font-size: 35px;
+    font-weight: bold;
+    padding: 20px 20px 10px 20px;
+    border-bottom: 1px solid #000000;
+    margin-top: 20px;
+}
+
+/* Announcement Box */
+#announcement-section {
+    background-color: #f0f0f0;
+    border: 2px solid #caf912;
+    border-radius: 5px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 800px;
+}
+
+.announcement-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.announcement-header h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+.announcement-body p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+/* Responsive Design */
+
+/* Small desktops and laptops (1024px and below) */
+@media screen and (max-width: 1024px) {
+    .sidebar {
+        width: 80px;
+    }
+    
+    .main-content {
+        margin-left: 80px;
+        width: calc(100% - 80px);
+    }
+    
+    .header .logo-text {
+        font-size: 40px;
+    }
+    
+    .header .logo-image {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .title-box {
+        font-size: 30px;
+    }
+}
+
+/* Tablets and smaller (768px and below) */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+    }
+    
+    .main-content {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+    }
+    
+    .header .logo-text {
+        font-size: 28px;
+    }
+    
+    .header .logo-image {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .title-box {
+        font-size: 26px;
+    }
+    
+    #announcement-section {
+        padding: 20px;
+    }
+}
+
+/* Mobile size adjustments (480px and below) */
+@media screen and (max-width: 480px) {
+    .sidebar {
+        width: 60px;
+    }
+
+    .sidebar .sidebar-text {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 60px;
+        width: calc(100% - 60px);
+    }
+
+    .header .logo-text {
+        font-size: 20px;
+    }
+
+    .header .logo-image {
+        width: 30px;
+        height: 30px;
+    }
+
+    .title-box {
+        font-size: 20px;
+    }
+
+    #announcement-section {
+        padding: 15px;
+    }
+}

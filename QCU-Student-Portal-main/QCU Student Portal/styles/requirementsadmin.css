@@ -1,0 +1,245 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    transition: margin-left 0.3s ease;
+}
+ 
+.sidebar {
+    width: 60px;
+    background-color: #8e44ad;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    position: fixed;
+    height: 100vh;
+    overflow: hidden;
+    transition: width 0.3s ease;
+    z-index: 101;
+}
+
+.sidebar .sidebar-item:last-child {
+    margin-top: auto; /* Pushes Logout to the bottom */
+}
+
+.sidebar .sidebar-item {
+    width: 120%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.sidebar .sidebar-item a {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    text-decoration: none;
+    color: white;
+    width: 100%;
+}
+
+.sidebar .sidebar-item:hover a {
+    background-color: #008080;
+}
+
+.sidebar .icon {
+    font-size: 20px;
+    color: white;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar .sidebar-text {
+    line-height: 1;
+    color: white;
+    font-size: 14px;
+    flex-grow: 1;
+    display: none;
+    margin-top: 15px;
+}
+
+.main-content {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+    padding-bottom: 20px;
+    transition: margin-left 0.3s ease;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background: url('Cover.jpg') no-repeat center center;
+    background-size: cover;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    color: white;
+}
+
+.header .hamburger {
+    width: 40px;
+    height: 40px;
+    background-color: #8e44ad;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    text-align: center;
+    line-height: 40px;
+    font-size: 24px;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header .header-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.header .logo-image {
+    width: 60px;
+    height: 60px;
+    margin: 0 15px;
+}
+
+.header .logo-text {
+    font-weight: bold;
+    font-size: 50px;
+    font-family: Crimson Text;
+    
+}
+
+.header .logo-text .ibang {
+    color: yellow;
+}
+
+.header .logo-text .klase {
+    color: yellow;
+}
+
+.header .logo-text .sa {
+    color: red;
+}
+
+.header .logo-text .qcu {
+    color: rgb(255, 255, 255);
+}
+
+
+
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f2f2f2;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.title-box {
+  font-size: 35px;
+  font-weight: bold;
+  padding: 20px 20px 10px 20px;
+  border-bottom: 1px solid #000000;
+  margin-top: 20px;
+}
+
+.ann {
+    font-size: 15px;
+    font-weight: bold;
+}
+h1, h2 {
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.form-group input {
+  width: 30%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.requirement-status {
+  margin-top: 30px;
+}
+
+.requirement-section {
+  margin-bottom: 20px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.requirement-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.requirement-label {
+  font-weight: bold;
+  margin-right: 20px;
+  flex-basis: 30%;
+  text-align: right;
+}
+
+.requirement-status-container {
+  flex-basis: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.requirement-status-container select {
+  flex-basis: 50%;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.requirement-remarks {
+  flex-basis: 40%;
+  font-style: italic;
+  margin-left: 10px;
+}
+
+.save-button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+.save-button:hover {
+  background-color: #45a049;
+}

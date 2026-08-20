@@ -1,0 +1,521 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar {
+    width: 60px;
+    background-color: #8e44ad;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    position: fixed;
+    height: 100vh;
+    overflow: hidden;
+    transition: width 0.3s ease;
+    z-index: 101;
+}
+
+.sidebar .sidebar-item:last-child {
+    margin-top: auto; /* Pushes Logout to the bottom */
+}
+
+.sidebar .sidebar-item {
+    width: 120%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.sidebar .sidebar-item a {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    text-decoration: none;
+    color: white;
+    width: 100%;
+}
+
+.sidebar .sidebar-item:hover a {
+    background-color: #008080;
+}
+
+.sidebar .icon {
+    font-size: 20px;
+    color: white;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar .sidebar-text {
+    line-height: 1;
+    color: white;
+    font-size: 14px;
+    flex-grow: 1;
+    display: none;
+    margin-top: 15px;
+}
+
+.main-content {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+    padding-bottom: 20px;
+    transition: margin-left 0.3s ease;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background: url('Cover.jpg') no-repeat center center;
+    background-size: cover;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    color: white;
+}
+
+.header .hamburger {
+    width: 40px;
+    height: 40px;
+    background-color: #8e44ad;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    text-align: center;
+    line-height: 40px;
+    font-size: 24px;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header .header-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.header .logo-image {
+    width: 60px;
+    height: 60px;
+    margin: 0 15px;
+}
+
+.header .logo-text {
+    font-weight: bold;
+    font-size: 50px;
+    font-family: Crimson Text;
+}
+
+.header .logo-text .ibang {
+    color: yellow;
+}
+
+.header .logo-text .klase {
+    color: yellow;
+}
+
+.header .logo-text .sa {
+    color: red;
+}
+
+.header .logo-text .qcu {
+    color: rgb(255, 255, 255);
+}
+
+/* Title Box Styling */
+.title-box {
+    font-size: 35px;
+    font-weight: bold;
+    padding: 20px 20px 10px 20px;
+    border-bottom: 1px solid #000000;
+    margin-top: 20px;
+}
+
+/* Search Section Styling */
+.searchsection {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between input field and button */
+    margin: 20px 0;
+    padding: 10px;
+    background-color: #f9f9f9; /* Light background */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Label Styling */
+.searchsection label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-right: 10px; /* Space between label and input */
+}
+
+/* Input Field Styling */
+.searchsection input[type="text"] {
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+    width: 100%; /* Make input stretch across */
+    box-sizing: border-box; /* Prevents input from overflowing */
+}
+
+.searchsection input[type="text"]:focus {
+    border-color: #4CAF50; /* Green border on focus */
+}
+
+/* Button Styling */
+.searchsection button {
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #007bff; /* Blue background */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Button Hover Effect */
+.searchsection button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    transform: scale(1.05); /* Slight zoom effect */
+}
+
+/* Button Disabled Styling */
+.searchsection button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* Profile Section Styling */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.profile-box {
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+.profile-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.profile-photo {
+    flex: 0 0 250px;
+    text-align: center;
+}
+
+.profile-photo img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.profile-photo input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f1f1f1;
+}
+
+.student-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.student-info p {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.student-info span {
+    font-weight: bold;
+    min-width: 150px;
+}
+
+.student-info input,
+.student-info select {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f8f8f8;
+}
+
+.student-info input:disabled,
+.student-info select:disabled {
+    background-color: #e9e9e9;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .profile-section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .profile-photo {
+        flex: 0 0 200px;
+    }
+
+    .profile-photo img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .student-info {
+        width: 100%;
+    }
+
+    .student-info p {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .student-info span {
+        margin-bottom: 5px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .profile-box {
+        padding: 15px;
+    }
+
+    .profile-photo {
+        flex: 0 0 150px;
+    }
+
+    .profile-photo img {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+
+
+.contact-info {
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.contact-info p {
+    margin: 5px 0;
+    color: #555;
+}
+
+.label {
+    font-weight: bold;
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+    width: 100%; /* Ensures the label takes the full width of its parent */
+    max-width: 400px; /* Limits the width of the label */
+    box-sizing: border-box; /* Ensures padding is included in the width calculation */
+}
+
+/* General Button Styles */
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Edit and Save Profile Buttons */
+button[type="button"] {
+    background-color: #007bff; /* Blue background */
+    color: white;
+    margin: 10px 0;
+}
+
+button[type="button"]:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    transform: scale(1.05); /* Slightly enlarge on hover */
+}
+
+/* Specific button for Save Profile Info */
+button[type="button"]:nth-child(2) {
+    background-color: #007bff; /* Blue for Save */
+}
+
+button[type="button"]:nth-child(2):hover {
+    background-color: #0056b3; /* Darker Blue on hover */
+    transform: scale(1.05);
+}
+
+/* Change Password and Admin Reset Password Buttons */
+button[type="button"]:nth-child(3) {
+    background-color: #ff5733; /* Red for Change Password */
+}
+
+button[type="button"]:nth-child(3):hover {
+    background-color: #c0392b; /* Darker Red on hover */
+    transform: scale(1.05);
+}
+
+/* Admin Reset Password Button */
+button[type="button"]:nth-child(4) {
+    background-color: #f39c12; /* Yellow for Reset Password */
+}
+
+button[type="button"]:nth-child(4):hover {
+    background-color: #e67e22; /* Darker Yellow on hover */
+    transform: scale(1.05);
+}
+
+/* Disabled Buttons */
+button:disabled {
+    background-color: #ccc; /* Light Gray for disabled state */
+    cursor: not-allowed;
+    transform: none; /* No hover effect for disabled buttons */
+}
+
+/* Additional Button Margin */
+button + button {
+    margin-left: 10px;
+}
+
+
+.show-password {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.show-password input[type="checkbox"] {
+    margin: 0;
+    width: auto;
+}
+
+.show-password label {
+    margin-left: 5px;
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 50px; /* Smaller sidebar */
+    }
+
+    .sidebar .sidebar-item {
+        width: 100%;
+    }
+
+    .sidebar .sidebar-item a {
+        padding: 8px;
+    }
+
+    .main-content {
+        margin-left: 50px; /* Adjust content margin */
+        width: calc(100% - 50px); /* Adjust content width */
+    }
+
+    .header .logo-text {
+        font-size: 40px; /* Smaller logo text for smaller screens */
+    }
+
+    .title-box {
+        font-size: 28px; /* Smaller title */
+    }
+
+    .container {
+        padding: 20px; /* Add padding to the container */
+    }
+
+    .profile-box {
+        min-height: 200px; /* Reduce minimum height */
+    }
+
+    .profile-photo img {
+        width: 80px; /* Adjust size of profile photo */
+        height: 80px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 100%; /* Make the container take full width */
+    }
+
+    .profile-box {
+        min-height: 250px; /* Set the minimum height for smaller screens */
+        flex-direction: column; /* Stack the profile box content vertically */
+    }
+
+    .profile-section {
+        flex-direction: column; /* Stack profile sections vertically */
+    }
+
+    .student-number {
+        width: auto; /* Remove the fixed width, allow it to be flexible */
+        margin-left: 0;
+        padding: 5px; /* Reduce padding */
+    }
+
+    .label {
+        max-width: 100%; /* Allow labels to fill available width */
+    }
+
+    .save-button, .edit-profile-button {
+        width: 80%; /* Make buttons responsive */
+    }
+}
+
+@media (max-width: 500px) {
+    .save-button, .edit-profile-button {
+        width: 100%; /* Make buttons full-width on small screens */
+        margin-left: 0; /* Remove centering for small screens */
+        margin-right: 0;
+    }
+
+    .show-password {
+        flex-direction: column; /* Stack the password toggle vertically */
+        width: 100%;
+    }
+}

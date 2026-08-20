@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QCU CSS - LIKHA Production</title>
+
+  <link rel="stylesheet" href="styles/likhaadminstyles.css">
+
+<body>
+  <!-- Organization Selector -->
+  <div>
+    <label for="org-selector">Select Organization to Edit: </label>
+    <select id="org-selector" class="select-org" onchange="loadOrganizationData()">
+      <option value="likha">LIKHA Production</option>
+      <option value="other-org">Other Organization</option>
+    </select>
+  </div>
+
+  <!-- Editable Header -->
+  <header id="header-section" class="editable" contenteditable="false">
+    <h1>QCU Creative Student Society - LIKHA Production</h1>
+    <p>Edit this header title and background image</p>
+  </header>
+
+  <!-- About Us Section -->
+  <section>
+    <h2>About Us</h2>
+    <div id="about-section" contenteditable="false" class="editable">
+      The Quezon City University Creative Student Society - LIKHA Production (QCU CSS - LIKHA PRODUCTION)
+      is a non-academic organization consisting of students from different colleges, united with the goal of
+      promoting the university's mission, vision, and core values; using their creative skills and talents to bring
+      colors to the university by assisting in various university events.
+    </div>
+  </section>
+
+  <!-- Our Mission Section -->
+  <section>
+    <h2>Our Mission</h2>
+    <div id="mission-section" contenteditable="false" class="editable">
+      To unite all Quezon City University students who share passion and interest to Literary, Visual, Media, and
+      Event Production, fostering an environment that nurtures and exhibits their creative endeavors, aimed at
+      achieving shared objectives that will yield mutual growth.
+    </div>
+  </section>
+
+  <!-- Our Vision Section -->
+  <section>
+    <h2>Our Vision</h2>
+    <div id="vision-section" contenteditable="false" class="editable">
+      To become effective and efficient artists while starting in Quezon City University and continually use their
+      creativity with a heart in achieving a good life.
+    </div>
+  </section>
+
+  <!-- Our Team Section -->
+  <section>
+    <h2>Our Team</h2>
+    <div id="team-section" contenteditable="false" class="editable">
+      <strong>Executive Committees</strong><br>
+      President: Ms. Queen Azren Cereza<br>
+      Executive Secretary: Ms. Nadine Claire D. Olmedo<br>
+      Operations Head: Ms. Wendy T. Flores<br>
+      <em>...and more team members...</em>
+    </div>
+  </section>
+
+  <!-- Editable Footer -->
+  <footer id="footer-section" class="editable" contenteditable="false">
+    © 2024 QCU Creative Student Society - LIKHA Production
+  </footer>
+
+  <div class="edit-buttons">
+    <button id="edit-all-btn" class="edit" onclick="toggleEditMode()">Edit All</button>
+  </div>
+
+  <script>
+    let originalContent = {};
+
+    // Default Organization Data
+    const orgData = {
+      likha: {
+        headerTitle: "QCU Creative Student Society - LIKHA Production",
+        backgroundImage: "https://qcu.edu.ph/wp-content/uploads/2021/10/cropped-qculogopng-1-copy-300x300.png",
+        about: "The Quezon City University Creative Student Society - LIKHA Production (QCU CSS - LIKHA PRODUCTION) is a non-academic organization consisting of students from different colleges, united with the goal of promoting the university's mission, vision, and core values; using their creative skills and talents to bring colors to the university by assisting in various university events.",
+        mission: "To unite all Quezon City University students who share passion and interest to Literary, Visual, Media, and Event Production, fostering an environment that nurtures and exhibits their creative endeavors, aimed at achieving shared objectives that will yield mutual growth.",
+        vision: "To become effective and efficient artists while starting in Quezon City University and continually use their creativity with a heart in achieving a good life.",
+        team: "<strong>Executive Committees</strong><br>President: Ms. Queen Azren Cereza<br>Executive Secretary: Ms. Nadine Claire D. Olmedo<br>Operations Head: Ms. Wendy T. Flores<br><em>...and more team members...</em>",
+        footer: "© 2024 QCU Creative Student Society - LIKHA Production"
+      },
+      "other-org": {
+        headerTitle: "Other Organization - Sample Organization",
+        backgroundImage: "https://example.com/sample-image.png",
+        about: "This is an example of another organization's description.",
+        mission: "The mission of the other organization is to foster creativity and collaboration among students.",
+        vision: "To be a leader in student engagement and development, creating opportunities for growth.",
+        team: "<strong>Leadership Team</strong><br>President: Mr. John Doe<br>Secretary: Ms. Jane Smith",
+        footer: "© 2024 Sample Organization"
+      }
+    };
+
+    // Function to load organization data
+    function loadOrganizationData() {
+      const orgSelector = document.getElementById("org-selector");
+      const selectedOrg = orgSelector.value;
+
+      const org = orgData[selectedOrg];
+
+      // Update header
+      const header = document.getElementById("header-section");
+      header.querySelector("h1").textContent = org.headerTitle;
+      header.style.backgroundImage = `url('${org.backgroundImage}')`;
+
+      // Update sections
+      document.getElementById("about-section").innerHTML = org.about;
+      document.getElementById("mission-section").innerHTML = org.mission;
+      document.getElementById("vision-section").innerHTML = org.vision;
+      document.getElementById("team-section").innerHTML = org.team;
+
+      // Update footer
+      document.getElementById("footer-section").innerHTML = org.footer;
+    }
+
+    // Initialize the page with the default data
+    loadOrganizationData();
+
+    function toggleEditMode() {
+      const sections = document.querySelectorAll('.editable');
+      const editButton = document.getElementById('edit-all-btn');
+
+      let isEditing = false;
+      sections.forEach(section => {
+        if (section.contentEditable === 'true') {
+          isEditing = true;
+        }
+      });
+
+      if (isEditing) {
+        // If already in editing mode, save the changes and lock sections
+        sections.forEach(section => {
+          section.contentEditable = 'false';
+          section.style.border = '1px dashed #007bff';
+        });
+        editButton.textContent = 'Edit All';
+      } else {
+        // If not in editing mode, make sections editable
+        sections.forEach(section => {
+          originalContent[section.id] = section.innerHTML; // Store original content for cancel functionality
+          section.contentEditable = 'true';
+          section.style.border = '2px solid #007bff';
+        });
+        editButton.textContent = 'Save All';
+
+        // Allow background image editing for the header
+        const header = document.getElementById('header-section');
+        const newBackground = prompt("Enter a new background image URL:", header.style.backgroundImage.replace('url("', '').replace('")', '') || "");
+        if (newBackground) {
+          header.style.backgroundImage = `url('${newBackground}')`;
+        }
+      }
+    }
+  </script>
+</body>
+</html>

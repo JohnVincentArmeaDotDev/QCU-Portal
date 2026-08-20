@@ -1,0 +1,301 @@
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    transition: margin-left 0.3s ease;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 60px;
+    background-color: #8e44ad;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    position: fixed;
+    height: 100vh;
+    overflow: hidden;
+    transition: width 0.3s ease;
+    z-index: 101;
+}
+
+.sidebar .sidebar-item:last-child {
+    margin-top: auto; /* Pushes Logout to the bottom */
+}
+
+.sidebar .sidebar-item {
+    width: 120%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.sidebar .sidebar-item a {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    text-decoration: none;
+    color: white;
+    width: 100%;
+}
+
+.sidebar .sidebar-item:hover a {
+    background-color: #008080;
+} 
+
+.sidebar .icon {
+    font-size: 20px;
+    color: white;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar .sidebar-text {
+    line-height: 1;
+    color: white;
+    font-size: 14px;
+    flex-grow: 1;
+    display: none;
+    margin-top: 15px;
+}
+
+/* Main Content Styling */
+.main-content {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+    padding-bottom: 20px;
+    transition: margin-left 0.3s ease;
+}
+
+/* Header Styling */
+.header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background: url('Cover.jpg') no-repeat center center;
+    background-size: cover;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    color: white;
+}
+
+.header .hamburger {
+    width: 40px;
+    height: 40px;
+    background-color: #8e44ad;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    text-align: center;
+    line-height: 40px;
+    font-size: 24px;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header .header-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.header .logo-image {
+    width: 60px;
+    height: 60px;
+    margin: 0 15px;
+}
+
+.header .logo-text {
+    font-weight: bold;
+    font-size: 50px;
+    font-family: Crimson Text;
+}
+
+.header .logo-text .ibang,
+.header .logo-text .klase {
+    color: yellow;
+}
+
+.header .logo-text .sa {
+    color: red;
+}
+
+.header .logo-text .qcu {
+    color: rgb(255, 255, 255);
+}
+
+/* Media Query for Tablet */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        width: 100px;
+    }
+
+    .main-content {
+        margin-left: 100px;
+        width: calc(100% - 100px);
+    }
+
+    .header .logo-text {
+        font-size: 30px;
+    }
+
+    .header .logo-image {
+        width: 40px;
+        height: 40px;
+    }
+
+    .title-box {
+        font-size: 28px;
+    }
+
+    .dropdown-group {
+        flex-direction: column; /* Stack label and select vertically */
+    }
+
+    .dropdown-group label {
+        margin-bottom: 5px; /* Add spacing between label and select */
+    }
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto; /* Enable horizontal scrolling */
+    }
+
+    .subjects-table {
+        font-size: 12px; /* Adjust font size for smaller screens */
+    }
+}
+
+/* Mobile size adjustments */
+@media screen and (max-width: 480px) {
+    .sidebar {
+        width: 60px;
+    }
+
+    .sidebar .sidebar-text {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 60px;
+        width: calc(100% - 60px);
+    }
+
+    .header .logo-text {
+        font-size: 24px;
+    }
+
+    .header .logo-image {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* Container Styling */
+.container {
+    padding: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Title Box Styling */
+.title-box {
+    font-size: 35px;
+    font-weight: bold;
+    padding: 20px 20px 10px 20px;
+    border-bottom: 1px solid #000000;
+    margin-top: 20px;
+}
+
+/* Dropdown Section Styling */
+.dropdown-section {
+    display: flex;
+    margin-left: 100px;
+    margin-top: 30px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 30px;
+}
+
+.dropdown-group {
+    display: flex;
+    align-items: center;
+    border: 3px solid #f5c300;
+    border-radius: 8px;
+    padding: 8px;
+    background-color: #fff;
+}
+
+.dropdown-group label {
+    margin-right: 0px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.dropdown-group select {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;
+    background-color: transparent;
+}
+
+.dropdown-group select:focus {
+    outline: none;
+}
+
+/* Tables Section Styling */
+.table-section {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    margin-left: 90px;
+    width: 100%;
+}
+
+.table-container {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    width: 90%;
+    margin: 10px;
+    text-align: center;
+    overflow-x: auto; /* Allows horizontal scroll on smaller screens */
+}
+
+.subjects-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+    table-layout: fixed; /* Ensures the table's layout is more predictable */
+}
+
+.subjects-table thead {
+    background-color: #f5c300;
+}
+
+.subjects-table th, .subjects-table td {
+    border: 2px solid #000;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    word-wrap: break-word; /* Allows text to break into multiple lines if necessary */
+}
+
+h3 {
+    font-size: 30px;
+}

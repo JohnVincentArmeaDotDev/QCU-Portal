@@ -1,0 +1,157 @@
+/* General Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url('https://media.discordapp.net/attachments/1303623253482274848/1308615286890565712/Untitled151_20241120100944.jpg?ex=673e9675&is=673d44f5&hm=bbc82b6aa331df9ebda3db5b34f3e2b6591ff3fe52d3fe83ce9749cdd06eb0a8&=&format=webp&width=1013&height=570');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+}
+
+header {
+    width: 100%;
+    height: 300px;
+    background-image: url('https://www.finduniversity.ph/_resources/business/20707/qcpu-698.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    gap: 20px;
+}
+
+header img {
+    max-height: 80px;
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.title-box {
+    font-size: 35px;
+    font-weight: bold;
+    padding: 20px 20px 10px 20px;
+    border-bottom: 1px solid #000000;
+    margin-top: 20px;
+}
+
+.container {
+    text-align: left;
+    background-color: rgba(255, 255, 0, 0.9);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-width: 700px;
+    width: 90%;
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: space-between;
+    height: auto;
+}
+
+h2 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+label {
+    font-size: 16px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 6px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+footer {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.btn-add-user {
+    background-color: #ed2020;
+}
+
+.btn-switch {
+    background-color: #007bff;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-add-user:hover {
+    background-color: #ca1515;
+}
+
+.btn-switch:hover {
+    background-color: #0056b3;
+}
+
+.password-container {
+    position: relative;
+}
+
+.show-password-btn {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #007bff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.yellow {
+    color: yellow;
+}
+
+.red {
+    color: red;
+}
+
+.white {
+    color: white;
+}

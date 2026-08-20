@@ -1,0 +1,322 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    transition: margin-left 0.3s ease;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 60px;
+    background-color: #8e44ad;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    position: fixed;
+    height: 100vh;
+    overflow: hidden;
+    transition: width 0.3s ease;
+    z-index: 101;
+}
+
+.sidebar .sidebar-item:last-child {
+    margin-top: auto; /* Pushes Logout to the bottom */
+}
+
+.sidebar .sidebar-item {
+    width: 120%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+ 
+.sidebar .sidebar-item a {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    text-decoration: none;
+    color: white;
+    width: 100%;
+}
+
+.sidebar .sidebar-item:hover a {
+    background-color: #008080;
+}
+
+.sidebar .icon {
+    font-size: 20px;
+    color: white;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar .sidebar-text {
+    line-height: 1;
+    color: white;
+    font-size: 14px;
+    flex-grow: 1;
+    display: none;
+    margin-top: 15px;
+}
+
+.main-content {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+    padding-bottom: 20px;
+    transition: margin-left 0.3s ease;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background: url('Cover.jpg') no-repeat center center;
+    background-size: cover;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    color: white;
+}
+
+.header .hamburger {
+    width: 40px;
+    height: 40px;
+    background-color: #8e44ad;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    text-align: center;
+    line-height: 40px;
+    font-size: 24px;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header .header-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.header .logo-image {
+    width: 60px;
+    height: 60px;
+    margin: 0 15px;
+}
+
+.header .logo-text {
+    font-weight: bold;
+    font-size: 50px;
+    font-family: Crimson Text;
+    
+}
+
+.header .logo-text .ibang {
+    color: yellow;
+}
+
+.header .logo-text .klase {
+    color: yellow;
+}
+
+.header .logo-text .sa {
+    color: red;
+}
+
+.header .logo-text .qcu {
+    color: rgb(255, 255, 255);
+}
+
+.title-section {
+    font-size: 35px;
+    font-weight: bold;
+    padding: 20px 20px 10px 20px;
+    border-bottom: 1px solid #000000;
+    margin-top: 20px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 50px;
+}
+
+.grid-item {
+    background-color: rgba(0, 0, 255, 0.3); /* Transparent bluish background */
+    padding: 50px;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    backdrop-filter: blur(10px); /* Creates the frosted glass effect */
+    border: 1px solid rgba(0, 0, 255, 0.5); /* Slight blue border */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Soft shadow for floating effect */
+}
+
+.grid-item a {
+    color: #ffffff; /* White text for better contrast */
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.grid-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* Darker shadow on hover */
+    text-decoration: underline;
+}
+
+
+/* The Modal (background) */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.5); /* Black with transparency */
+  }
+  
+  /* Modal Content */
+  .modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 50%; /* Adjust as needed */
+    max-width: 600px; /* Maximum width of the popup */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: left;
+  }
+  
+  /* Close Button */
+  .close-btn {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+  }
+  
+  .close-btn:hover,
+  .close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  /* Contact Info Styling */
+  .contact-info h3 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.8em;
+  }
+  
+  .contact-info p {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: #555;
+  }
+  
+
+
+
+footer {
+    background-color: #8e44ad;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    color: white;
+    margin-top: auto;
+}
+
+.left-links a,
+.right-link a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 10px;
+    padding: 50px;
+}
+
+.left-links a:hover,
+.right-link a:hover {
+    text-decoration: underline;
+}
+
+/* Adjust footer spacing to prevent overflow */
+footer {
+    box-sizing: border-box;
+    position: relative;
+    bottom: 0;
+    left: 0;
+}
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 20px;
+    }
+
+    .header .logo-text {
+        font-size: 35px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .sidebar {
+        width: 50px;
+    }
+
+    .grid-container {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 15px;
+    }
+
+    .grid-item {
+        padding: 30px;
+    }
+
+    .header .logo-text {
+        font-size: 28px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .main-content {
+        margin-left: 50px;
+        width: calc(100% - 50px);
+    }
+
+    .title-section {
+        font-size: 24px;
+    }
+
+    .grid-item a {
+        font-size: 16px;
+    }
+
+    .modal-content {
+        width: 80%;
+    }
+}
